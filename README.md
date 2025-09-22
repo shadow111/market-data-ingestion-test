@@ -135,6 +135,11 @@ This pipeline implements a complete real-time data flow from market sources to a
 ## Quick Start (2 Commands Only!)
 
 ```bash
+# 0. Prerequisites - Get Ethereum RPC endpoint
+# Sign up for free at https://www.alchemy.com or https://infura.io
+# Update ETHEREUM_RPC_URL in .env.example with your WebSocket endpoint
+cp .env.example .env
+
 # 1. First time setup - installs everything
 make setup
 

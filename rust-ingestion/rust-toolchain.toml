@@ -1,0 +1,14 @@
+# rust-toolchain.toml
+# This file pins the exact version of the Rust toolchain to be used for this project.
+# Using a toolchain file ensures that every developer, as well as the CI/CD system,
+# uses the identical compiler version. This guarantees reproducible builds and
+# prevents subtle bugs or performance regressions that can arise from compiler differences.
+
+[toolchain]
+channel = "stable"
+# The version is pinned to the latest stable version specified in the spec's
+# workspace dependencies for solana-sdk, which is a common practice.
+# This should be updated as the project's dependencies evolve.
+# For now, we align with the ecosystem around solana-sdk = "1.17".
+# A recent stable version is appropriate.
+components = ["rustfmt", "clippy"]

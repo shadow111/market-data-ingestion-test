@@ -1,0 +1,62 @@
+[tool.poetry]
+name = "market-processor"
+version = "0.1.0"
+description = "Market data processing pipeline for ETH/USDC data"
+authors = ["lafiraed@gmail.com"]
+packages = [{include = "market_processor", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+kafka-python = "^2.0.2"
+avro-python3 = "^1.10.2"
+pydantic = "^2.5.0"
+python-dotenv = "^1.0.0"
+clickhouse-connect = "^0.6.23"
+pyarrow = "^14.0.0"
+pandas = "^2.1.0"
+numpy = "^1.26.0"
+cachetools = "^5.3.2"
+structlog = "^24.1.0"
+prometheus-client = "^0.19.0"
+httpx = "^0.25.2"
+python-json-logger = "^2.0.7"
+dotenv = "^0.9.9"
+python-snappy = "^0.7.3"
+[tool.poetry.group.dev.dependencies]
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+pytest-mock = "^3.12.0"
+pytest-cov = "^4.1.0"
+black = "^23.12.1"
+mypy = "^1.8.0"
+flake8 = "^7.0.0"
+isort = "^5.13.2"
+pre-commit = "^3.6.0"
+
+[tool.black]
+line-length = 100
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+addopts = "-ra -q --strict-markers"
+markers = [
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"

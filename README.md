@@ -144,6 +144,10 @@ make run
 
 That's it! The pipeline is now ingesting real-time trades from Binance and Uniswap.
 
+You can navigate to:
+- **Kafka UI**: http://localhost:8080/ - Check topics, messages, and Kafka Connect status
+- **MinIO Console**: http://localhost:9001/browser/market-data - Verify data is being archived to S3
+
 ## Verify It's Working
 
 ```bash
